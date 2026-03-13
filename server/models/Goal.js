@@ -5,4 +5,5 @@ const goalSchema = new mongoose.Schema({
   weeklyGoal: { type: Number, required: true }, // in kg CO₂
 }, { timestamps: true });
 
+
 module.exports = mongoose.model("Goal", goalSchema);

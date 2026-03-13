@@ -9,13 +9,11 @@ const validatePassword = (password) => {
   return passwordRegex.test(password);
 };
 
-// Generate a 6-digit numeric OTP
 const generateOtp = () => {
   return Math.floor(100000 + Math.random() * 900000).toString();
 };
 
-// Step 1: Send OTP to email
-// Step 1: Send OTP to email
+// otp send to email
 exports.sendOtp = async (req, res) => {
   const { email } = req.body;
   try {
@@ -23,7 +21,7 @@ exports.sendOtp = async (req, res) => {
       return res.status(400).json({ message: "Email is required" });
     }
 
-    // Generate OTP and set expiry (10 minutes)
+    // Generate OTP and set 10 minutes
     const otp = generateOtp();
     const otpExpiry = new Date(Date.now() + 10 * 60 * 1000);
 
