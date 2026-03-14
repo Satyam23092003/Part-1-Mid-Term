@@ -4,6 +4,6 @@ const { getMonthlyOffset, generateMonthlyReport } = require("../controllers/offs
 const verifyToken = require("../middleware/authMiddleware");
 
 router.get("/summary", verifyToken, getMonthlyOffset);
-router.get("/report", verifyToken, generateMonthlyReport);
+// router.get("/report", verifyToken, generateMonthlyReport);
 
 module.exports = router;
